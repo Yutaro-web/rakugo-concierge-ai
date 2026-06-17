@@ -71,15 +71,11 @@ export default function Recommend() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center space-y-4 max-w-3xl mx-auto"
       >
-        <div className="inline-block mb-2 px-3 py-1 bg-accent-soft rounded-full text-[10px] uppercase tracking-widest font-sans font-bold text-accent">
-          AI Recommended for you
-        </div>
+       
         <h1 className="text-4xl italic font-serif font-bold mb-4 leading-tight">
           {query ? `「${query}」に基づいた提案録` : "本日のあなたへの三席"}
         </h1>
-        <p className="text-lg leading-relaxed text-ink/70">
-          {data?.comment}
-        </p>
+      
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
@@ -119,14 +115,6 @@ export default function Recommend() {
         </motion.div>
       )}
 
-      <div className="pt-12 text-center pb-20">
-        <button
-          onClick={() => navigate("/")}
-          className="px-10 py-4 bg-ink text-white rounded-full text-sm font-sans font-bold shadow-xl hover:opacity-90 transition-all"
-        >
-          条件を変えて再検索
-        </button>
-      </div>
     </div>
   );
 }
