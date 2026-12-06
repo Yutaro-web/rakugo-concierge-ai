@@ -22,7 +22,7 @@ async function callGroq(
       Authorization: `Bearer ${GROQ_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
       messages: [
         {
           role: "system",
@@ -34,6 +34,8 @@ async function callGroq(
         },
       ],
       temperature: 0.7,
+      reasoning_effort: "low",
+      max_completion_tokens: 1500,
       response_format: {
         type: "json_object",
       },
@@ -79,7 +81,7 @@ export async function getRakugoRecommendations(
 
   const datasetSnippet = [...rakugoData]
     .sort(() => Math.random() - 0.5)
-    .slice(0, 50)
+    .slice(0, 30)
     .map((r) => ({
       id: r.id,
       title: r.title,
@@ -139,19 +141,19 @@ Markdownや説明文は不要です。
     } as RakugoEnmoku;
   };
 
-const recommendations = Array.isArray(aiResult.recommendations)
-  ? aiResult.recommendations.map(mapItem).filter(Boolean)
-  : [];
+  const recommendations = Array.isArray(aiResult.recommendations)
+    ? aiResult.recommendations.map(mapItem).filter(Boolean)
+    : [];
 
-const relatedStories = Array.isArray(aiResult.relatedStories)
-  ? aiResult.relatedStories.map(mapItem).filter(Boolean)
-  : [];
+  const relatedStories = Array.isArray(aiResult.relatedStories)
+    ? aiResult.relatedStories.map(mapItem).filter(Boolean)
+    : [];
 
-const result: RecommendationResponse = {
-  comment: aiResult.comment,
-  recommendations: recommendations as RakugoEnmoku[],
-  relatedStories: relatedStories as RakugoEnmoku[],
-};
+  const result: RecommendationResponse = {
+    comment: aiResult.comment,
+    recommendations: recommendations as RakugoEnmoku[],
+    relatedStories: relatedStories as RakugoEnmoku[],
+  };
 
   // 初回検索結果をMapに保存
   recommendationCache.set(userQuery, result);
